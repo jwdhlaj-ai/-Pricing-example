@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Login Integrated</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 
+           ================================================================
+           ENHANCED ANIMATION ENGINE
+           Principles: Color Temp, Pop-out, Simultaneous Contrast, 
+                       Anticipation, Feedback, Easing.
+           ================================================================
+        */
+        body {
+            color: white;
+            /* Original Image Path Preserved */
+            background-image: url(imges/yfhsdfhjdhjds.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            /* Smooth background movement for depth */
+            transition: background-position 0.1s ease-out;
+        }
+
+        /* Shared Typography */
+        .s1 h2 {
+            font-size: 50px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        ul li a {
+            color: white;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+        }
+
+        /* --- NAV LINKS: Anticipation & Easing --- */
+        ul li {
+            position: relative; 
+            /* Using a snappy cubic-bezier for anticipation */
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        ul li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 3px;
+            background-color: #0D6EFD;
+            transform: scaleX(0);
+            transform-origin: center; /* Grow from center */
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Bouncy easing */
+        }
+
+        ul li:hover::after {
+            transform: scaleX(1);
+        }
+
+        ul li:hover {
+            transform: translateY(-3px) scale(1.1); /* Slight lift (Anticipation) */
+            color: #0D6EFD; 
+            text-shadow: 0 0 8px rgba(13, 110, 253, 0.6); /* Glow effect */
+        }
+
+        /* --- CARDS: Pop-out, Contrast, Color Temp --- */
+        #section1 .d1 {
+            width: 100%; 
+            /* Responsive height constraint removed to allow content to flow, 
+               but we add min-height for consistency */
+            min-height: 380px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.4); /* Base transparent state */
+            border: 1px solid rgba(255,255,255,0.1);
+            
+            /* Complex easing for a premium feel */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d; /* Enables 3D depth */
+        }
+
+        #section1 .d1:hover {
+            /* Pop-out Effect: Lift up and Scale */
+            transform: translateY(-15px) scale(1.03);
+            
+            /* Simultaneous Contrast: Darken card bg to make text pop */
+            background-color: rgba(0, 0, 0, 0.85); 
+            
+            /* Color Temperature: Add a cool blue glow (cool temp) against dark bg */
+            border-color: #0D6EFD;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 
+                        0 0 20px rgba(13, 110, 253, 0.4); 
+            z-index: 10; 
+        }
+
+        /* --- BUTTONS: Feedback & Anticipation --- */
+        #section1 .d2 {
+            color: #ff0000; /* Warm Color Temp */
+            width: 85%;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto; 
+            cursor: pointer;
+            border: 1px solid #0D6EFD;
+            
+            /* Snappy transition for feedback */
+            transition: all 0.2s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #section1 .d2:hover {
+            transform: scale(1.05) translateY(-2px); /* Anticipation of click */
+            background-color: #0D6EFD; 
+            color: white; 
+            box-shadow: 0 0 15px #0D6EFD; /* Glow Feedback */
+        }
+
+        /* Feedback Style: Tactile click feel */
+        #section1 .d2:active {
+            transform: scale(0.95); /* Immediate shrink on press */
+            background-color: #0056b3; /* Darker shade for "pressed" state */
+        }
+
+        #section3 {
+            min-height: 50vh; /* Use min-height for responsiveness */
+        }
+
+        /* --- LOGIN FORM STYLES --- */
+        .icon p {
+            margin-top: 10px;
+            font-size: 50px;
+            transition: transform 0.3s ease;
+        }
+        
+        .icon p:hover {
+            transform: translateX(-5px); /* Subtle anticipation on back button */
+        }
+
+        .section1 p {
+            margin-top: 10px;
+            text-align: center;
+            justify-content: center;
+            font-size: 100px; /* Slightly reduced for mobile responsiveness */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Floating animation for logo */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .form {
+            position: relative;
+            margin: 0 auto; 
+            text-align: center;
+            width: 100%;
+            max-width: 400px; 
+            color: rgb(215, 0, 162);
+            font-size: 20px;
+            padding: 30px;
+            background: rgba(0,0,0,0.6); /* Darker for better contrast */
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .form input {
+            margin-top: 25px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid rgba(235, 4, 4, 0.3); /* Subtle red base */
+            color: white; /* Changed to white for better contrast on dark bg */
+            font-size: 16px;
+            text-transform: uppercase;
+            outline: none;
+            width: 80%; 
+            text-align: center;
+            padding-bottom: 5px;
+            
+            /* Easing for focus expansion */
+            transition: border-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form input:focus {
+            transform: scale(1.02);
+            border-bottom: 2px solid #4c21ba; /* Purple focus */
+            box-shadow: 0 4px 6px -4px rgba(76, 33, 186, 0.5);
+        }
+
+        .form input::placeholder {
+            color: rgba(255,255,255,0.5);
+            text-transform: none;
+            font-size: 14px;
+        }
+
+        /* Utility for View Switching */
+        .view-section {
+            display: none; 
+            animation: slideUpFade 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .view-section.active {
+            display: block; 
+        }
+
+        @keyframes slideUpFade {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px) scale(0.98); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        /* Mobile Responsive Tweaks */
+        @media (max-width: 768px) {
+            .s1 h2 { font-size: 36px; }
+            .section1 p { font-size: 80px; }
+            ul li { font-size: 16px; }
+            #section1 .d1 { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+
+<body class="bg-dark">
+
+    <main class="container">
+        
+        <!-- ======================= VIEW 1: HOME (PRICING) ======================= -->
+        <section id="home-view" class="view-section active">
+            
+            <!-- Header / Nav -->
+            <section class="row justify-content-between mb-4 align-items-center">
+                <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6 text-center text-lg-start">
+                    <h1 class="fw-bold">
+                        <i class="fa-brands fa-bootstrap"></i>
+                        Pricing example
+                    </h1>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                    <ul class="d-flex list-unstyled justify-content-center justify-content-lg-end flex-wrap">
+                        <li class="m-3 fs-4 text-decoration-none">
+                            <a href="#" onclick="switchView('home-view')" class="text-decoration-none">Features</a>
+                        </li>
+                        <li class="m-3 fs-4 text-decoration-none">
+                            <a href="#" onclick="switchView('home-view')" class="text-decoration-none">Enterprise</a>
+                        </li>
+                        <li class="m-3 fs-4 text-decoration-none">
+                            <a href="#" onclick="switchView('home-view')" class="text-decoration-none">Support</a>
+                        </li>
+                        <li class="m-3 fs-4 text-decoration-none">
+                            <a href="#" onclick="switchView('home-view')" class="text-decoration-none">Pricing</a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <hr class="border-secondary opacity-25">
+
+            <!-- Pricing Intro -->
+            <section class="s1 text-center m-5">
+                <div>
+                    <h2>Pricing</h2>
+                    <p class="fs-3">
+                        Quickly build an effective pricing table for your potential customers with <br>
+                        this Bootstrap example. It's built with default Bootstrap components and <br>
+                        utilities with little customization
+                    </p>
+                </div>
+            </section>
+
+            <!-- Pricing Cards -->
+            <section id="section1" class="row d-flex text-center justify-content-center">
+                <!-- Free Card -->
+                <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                    <div class="d1 w-100" style="max-width: 320px;">
+                        <h2 class="fs-3 py-4">Free</h2>
+                        <hr class="w-75 mx-auto opacity-50">
+                        <p class="px-3">
+                            <span class="fs-1 fw-bold">$0/</span><span class="fs-3">mo</span> <br><br>
+                            10 users included <br>
+                            2 GB of storage <br>
+                            Email support <br>
+                            Help center access
+                        </p>
+                        <a href="#" onclick="switchView('login-view')" class="text-decoration-none">
+                            <div class="d2 py-2 my-4 border border-primary fw-bold">Sign up for free</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pro Card -->
+                <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                    <div class="d1 w-100" style="max-width: 320px;">
+                        <h2 class="fs-3 py-4">Pro</h2>
+                        <hr class="w-75 mx-auto opacity-50">
+                        <p class="px-3">
+                            <span class="fs-1 fw-bold">$15/</span><span class="fs-3">mo</span> <br><br>
+                            20 users included <br>
+                            10 GB of storage <br>
+                            Priority email support <br>
+                            Help center access
+                        </p>
+                        <a href="#" onclick="switchView('login-view')" class="text-decoration-none">
+                            <div class="d2 py-2 my-4 border border-primary fw-bold">Get started</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enterprise Card -->
+                <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                    <div class="d1 w-100" style="max-width: 320px;">
+                        <h2 class="fs-3 py-4">Enterprise</h2>
+                        <hr class="w-75 mx-auto opacity-50">
+                        <p class="px-3">
+                            <span class="fs-1 fw-bold">$29/</span><span class="fs-3">mo</span> <br><br>
+                            30 users included <br>
+                            15 GB of storage <br>
+                            Phone and email support <br>
+                            Help center access
+                        </p>
+                        <a href="#" onclick="switchView('login-view')" class="text-decoration-none">
+                            <div class="d2 py-2 my-4 border border-primary fw-bold">Get started</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="row d-flex justify-content-center">
+                <div class="my-5 text-center">
+                    <h2>Compare plans</h2>
+                </div>
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-borderless table-dark opacity-75 align-middle">
+                            <thead>
+                                <tr>
+                                    <th class="text-start ps-4">Features</th>
+                                    <th class="text-center">Free</th>
+                                    <th class="text-center">Pro</th>
+                                    <th class="text-center">Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-start ps-4">Public</td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start ps-4">Private</td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start ps-4">Permissions</td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start ps-4">Sharing</td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start ps-4">Unlimited members</td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-start ps-4">Extra security</td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center"><i class="fa-solid fa-check text-primary"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <hr class="m-5 opacity-25">
+            </section>
+
+            <!-- Footer -->
+            <section id="section3" class="d-flex text-center justify-content-around flex-wrap text-secondary">
+                <div class="mb-4">
+                    <i class="fa-brands fa-bootstrap fs-1" style="color: #7b11f9;"></i>
+                    <p class="fs-4 mt-2">2017-2025</p>
+                </div>
+                <div class="mb-4">
+                    <h2 class="text-white h4">Features</h2>
+                    <p>Cool stuff</p>
+                    <p>Random feature</p>
+                    <p>Team feature</p>
+                    <p>Stuff for developers</p>
+                    <p>Another one</p>
+                    <p>Last time</p>
+                </div>
+                <div class="mb-4">
+                    <h2 class="text-white h4">Resources</h2>
+                    <p>Resource</p>
+                    <p>Resource name</p>
+                    <p>Another resource</p>
+                    <p>Final resource</p>
+                </div>
+                <div class="mb-4">
+                    <h2 class="text-white h4">About</h2>
+                    <p>Team</p>
+                    <p>Locations</p>
+                    <p>Privacy</p>
+                    <p>Terms</p>
+                </div>
+            </section>
+        </section>
+
+
+        <!-- ======================= VIEW 2: LOGIN ======================= -->
+        <section id="login-view" class="view-section">
+            <div class="container">
+                <div class="icon">
+                    <p>
+                        <a href="#" onclick="switchView('home-view')" class="text-decoration-none text-white">
+                            <i class="fa-solid fa-circle-arrow-left"></i> BACK
+                        </a>
+                    </p>
+                </div>
+                
+                <section class="section1">
+                    <p>
+                        <i class="fa-brands fa-bootstrap" style="color: #7b11f9;"></i>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="form">
+                        <form onsubmit="event.preventDefault(); switchView('download-view');">
+                            <input type="text" placeholder="enter your name" required autocomplete="off">
+                            <input type="email" placeholder="EMAIL" required autocomplete="off">
+                            <input type="password" placeholder="password" required>
+                            
+                            <div class="mt-5 d-flex justify-content-between px-4">
+                                <!-- Back Button -->
+                                <button type="button" class="btn btn-link text-decoration-none text-danger fw-bold" onclick="switchView('home-view')">
+                                    Back
+                                </button>
+                                
+                                <!-- Login Button -->
+                                <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold">Log in</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+
+        <!-- ======================= VIEW 3: DOWNLOAD / PURCHASE ======================= -->
+        <section id="download-view" class="view-section">
+            <div class="container">
+                <div class="icon">
+                    <p>
+                        <a href="#" onclick="switchView('home-view')" class="text-decoration-none text-white">
+                            <i class="fa-solid fa-circle-arrow-left"></i> BACK
+                        </a>
+                    </p>
+                </div>
+
+                <section class="s1 text-center m-5">
+                    <div>
+                        <h2>Success</h2>
+                        <p class="fs-3">
+                            Please select your plan below to download or purchase.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="section1" class="row d-flex text-center justify-content-center">
+                    <!-- Free Card -->
+                    <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                        <div class="d1 w-100" style="max-width: 320px;">
+                            <h2 class="fs-3 py-4">Free</h2>
+                            <hr class="w-75 mx-auto opacity-50">
+                            <p class="px-3">
+                                <span class="fs-1 fw-bold">$0/</span><span class="fs-3">mo</span> <br><br>
+                                10 users included <br>
+                                2 GB of storage <br>
+                                Email support <br>
+                                Help center access
+                            </p>
+                            <a href="#" class="text-decoration-none" onclick="alert('Downloading Free Plan...')">
+                                <div class="d2 py-2 my-4 border border-primary fw-bold">Download</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Pro Card -->
+                    <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                        <div class="d1 w-100" style="max-width: 320px;">
+                            <h2 class="fs-3 py-4">Pro</h2>
+                            <hr class="w-75 mx-auto opacity-50">
+                            <p class="px-3">
+                                <span class="fs-1 fw-bold">$15/</span><span class="fs-3">mo</span> <br><br>
+                                20 users included <br>
+                                10 GB of storage <br>
+                                Priority email support <br>
+                                Help center access
+                            </p>
+                            <a href="#" class="text-decoration-none" onclick="alert('Redirecting to Payment...')">
+                                <div class="d2 py-2 my-4 border border-primary fw-bold">Buy</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Enterprise Card -->
+                    <div class="col-12 col-md-4 mb-4 d-flex justify-content-center">
+                        <div class="d1 w-100" style="max-width: 320px;">
+                            <h2 class="fs-3 py-4">Enterprise</h2>
+                            <hr class="w-75 mx-auto opacity-50">
+                            <p class="px-3">
+                                <span class="fs-1 fw-bold">$29/</span><span class="fs-3">mo</span> <br><br>
+                                30 users included <br>
+                                15 GB of storage <br>
+                                Phone and email support <br>
+                                Help center access
+                            </p>
+                            <a href="#" class="text-decoration-none" onclick="alert('Redirecting to Payment...')">
+                                <div class="d2 py-2 my-4 border border-primary fw-bold">Buy</div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * SINGLE PAGE APPLICATION LOGIC
+         */
+        function switchView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show the target view
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+                // Scroll to top for better UX
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Enhanced Parallax / Color Temperature Interaction
+        // Moves the background slightly opposite to mouse to create depth (Pop-out feel for the whole page)
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth - e.pageX * 2) / 90;
+            const y = (window.innerHeight - e.pageY * 2) / 90;
+            document.body.style.backgroundPosition = `${50 + x}% ${50 + y}%`;
+        });
+    </script>
+</body>
+
+</html>
